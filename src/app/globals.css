@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ---------- fonts (all self-hosted, no third-party requests) ----------
+   Gambarino (display, Fontshare / ITF Free Font License) + Bebas Neue (Vojta Hubne only). */
+@font-face {
+  font-family: "Gambarino";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/gambarino-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bebas-neue-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- tokens ---------- */
+@theme {
+  --color-petrol: #04303b;
+  --color-petrol-deep: #021f27;
+  --color-petrol-ink: #032833;
+  --color-teal: #0f766e;
+  --color-mint: #3fd08e;
+  --color-mint-hover: #5ee0a3;
+  --color-paper: #f3f6f2;
+  --color-line: #dce5e1;
+  --color-ink: #0a2229;
+  --color-muted: #44585c;
+
+  --color-vh-black: #0a0a0a;
+  --color-vh-gold: #eedc82;
+  --color-vh-gold-dark: #7f6412;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Gambarino", ui-serif, Georgia, serif;
+  --font-vh: "Bebas Neue", "Arial Narrow", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-petrol-deep font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-petrol);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis (smooth scroll) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* micro label: uppercase, wide tracking */
+@utility label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-kerning: normal;
+  /* Gambarino has no italic: accent words are set apart by colour, never a fake slant */
+  & em {
+    font-style: normal;
+  }
+}
+
+/* underline that grows from the left on hover */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-out-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Before JS runs, hide elements the intro animates in (no flash).
+   .motion is set inline in <head> only when motion is allowed. */
+.motion [data-intro] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
