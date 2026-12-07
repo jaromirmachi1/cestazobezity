@@ -33,9 +33,10 @@ jobs:
       - name: Include server .htaccess in export
         run: cp deploy/.htaccess out/.htaccess
 
-      # wlixcc/SFTP-Deploy-Action's `put -r` fails on some dirs (e.g. fonts)
-      # with "path canonicalization failed". lftp mirror is reliable on Active24.
-      - name: Upload to Active24 web/ over SFTP
+      # The SFTP login already opens in the folder Active24 serves for this domain.
+      # Uploading into web/ landed the new files one level too deep, so the live
+      # site kept serving the older copy at the login root.
+      - name: Upload to Active24 over SFTP
         env:
           SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
@@ -48,6 +49,6 @@ jobs:
             set net:max-retries 3
             set net:timeout 30
             open -u ${SFTP_USERNAME},${SFTP_PASSWORD} sftp://${SFTP_SERVER}
-            mirror -R --verbose --parallel=4 --exclude-glob .DS_Store out/ web/
+            mirror -R --verbose --parallel=4 --exclude-glob .DS_Store out/ .
             bye
           "
