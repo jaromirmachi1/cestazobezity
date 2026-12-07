@@ -4,8 +4,9 @@
 export const links = {
   home: "/",
   about: "/o-nas",
-  forum: "https://www.cestazobezity.cz/forum/",
-  register: "https://www.cestazobezity.cz/forum/ucp.php?mode=register",
+  book: "/#kniha",
+  forum: "https://forum.cestazobezity.cz/",
+  register: "https://forum.cestazobezity.cz/ucp.php?mode=register",
   events: "/akce",
   contact: "/kontakt",
   facebookGroup: "https://www.facebook.com/groups/cestazobezity",
@@ -18,6 +19,7 @@ export const links = {
 export const nav = [
   { label: "Domů", href: links.home },
   { label: "O spolku", href: links.about },
+  { label: "Kniha", href: links.book },
   { label: "Diskuzní fórum", href: links.forum },
   { label: "Akce a kurzy", href: links.events },
   { label: "Kontakt", href: links.contact },

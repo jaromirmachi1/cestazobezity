@@ -80,7 +80,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="rounded-full px-[18px] py-3 text-[15px] text-white/80 transition-colors duration-300 hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:text-white"
+                className="rounded-full px-3.5 py-3 text-[15px] text-white/80 transition-colors duration-300 hover:bg-white/10 hover:text-white xl:px-[18px] aria-[current=page]:bg-white/10 aria-[current=page]:text-white"
               >
                 {item.label}
               </SmartLink>

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "export:uitherapy": "EXPORT_BASE_PATH=/projects/cestazobezity next build"
+    "export:uitherapy": "EXPORT_STATIC=1 EXPORT_BASE_PATH=/projects/cestazobezity next build",
+    "export:root": "EXPORT_STATIC=1 next build"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

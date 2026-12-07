@@ -33,7 +33,7 @@ export function About() {
 
 export function Book() {
   return (
-    <section aria-labelledby="book-title" className="bg-paper px-3 pb-16 md:px-5 md:pb-28">
+    <section id="kniha" aria-labelledby="book-title" className="scroll-mt-28 bg-paper px-3 pb-16 md:px-5 md:pb-28">
       <div className="grid gap-3 rounded-[2rem] border border-line bg-white p-2.5 md:rounded-[2.5rem] md:p-4 lg:grid-cols-2 lg:gap-4">
         {/* real book photo */}
         <div data-clip-reveal className="group/book relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-paper md:rounded-[2rem] lg:aspect-auto lg:min-h-[640px]">

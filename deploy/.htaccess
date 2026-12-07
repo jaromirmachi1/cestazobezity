@@ -1,0 +1,12 @@
+# Cesta z obezity — static site (Next.js export) on Active24 `web/`.
+# NOTE: this file already lives on the server from the first manual upload.
+# The GitHub Action does NOT delete remote files, so it stays in place.
+# If you ever need to restore it, upload this file into web/ via SFTP.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # The forum moved from /forum to its own subdomain — redirect old links.
+  RewriteRule ^forum/?(.*)$ https://forum.cestazobezity.cz/$1 [R=301,L]
+</IfModule>

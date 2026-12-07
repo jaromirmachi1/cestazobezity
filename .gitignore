@@ -44,3 +44,7 @@ next-env.d.ts
 # local design dumps
 Claude outputs/
 cestazobezity-redesign.pdf
+
+# local copy of the deployed site (do not commit)
+/web/
+_src-verify.tgz

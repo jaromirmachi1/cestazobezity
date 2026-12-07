@@ -1,16 +1,20 @@
 import type { NextConfig } from "next";
 
 /**
- * Normal build: `npm run build`.
+ * Normal build (dev / Sanity Studio):   `npm run build`
+ * Static export for the live root domain: `npm run export:root`
+ *   → no basePath, writes ./out, upload its contents to Active24 `web/`.
+ *   (This is what the GitHub Action runs on every push to main.)
  * Static export for uitherapy.com/projects/cestazobezity: `npm run export:uitherapy`
- * (sets EXPORT_BASE_PATH, writes ./out — copy its contents to uitherapy/public/projects/cestazobezity).
+ * Both exports set EXPORT_STATIC=1; EXPORT_BASE_PATH is optional (empty = served at domain root).
  */
-const basePath = process.env.EXPORT_BASE_PATH;
+const staticExport = process.env.EXPORT_STATIC === "1";
+const basePath = process.env.EXPORT_BASE_PATH || "";
 
 const shared: NextConfig = {
   // "page.studio.tsx" (the Sanity Studio route) is only picked up in the normal build;
-  // the static export below leaves it out.
-  pageExtensions: basePath ? ["tsx", "ts"] : ["tsx", "ts", "studio.tsx"],
+  // the static export leaves it out.
+  pageExtensions: staticExport ? ["tsx", "ts"] : ["tsx", "ts", "studio.tsx"],
   turbopack: {
     rules: {
       "*.css": {
@@ -21,11 +25,11 @@ const shared: NextConfig = {
   },
 };
 
-const nextConfig: NextConfig = basePath
+const nextConfig: NextConfig = staticExport
   ? {
       ...shared,
       output: "export",
-      basePath,
+      ...(basePath ? { basePath } : {}),
       trailingSlash: true,
       images: { unoptimized: true },
     }
