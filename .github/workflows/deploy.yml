@@ -1,5 +1,7 @@
 name: Build & deploy to Active24
 
+# Every push to main rebuilds the static site and uploads it to the
+# cestazobezity.cz web/ folder over SFTP. Can also be run by hand.
 on:
   push:
     branches: [main]
@@ -28,13 +30,24 @@ jobs:
       - name: Build static export (root domain)
         run: npm run export:root
 
-      - name: Upload to Active24 over SFTP
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
-        with:
-          server: ${{ secrets.SFTP_SERVER }}
-          username: ${{ secrets.SFTP_USERNAME }}
-          password: ${{ secrets.SFTP_PASSWORD }}
-          port: 22
-          local_path: './out/*'
-          remote_path: '/'
-          sftp_only: true
+      - name: Include server .htaccess in export
+        run: cp deploy/.htaccess out/.htaccess
+
+      # wlixcc/SFTP-Deploy-Action's `put -r` fails on some dirs (e.g. fonts)
+      # with "path canonicalization failed". lftp mirror is reliable on Active24.
+      - name: Upload to Active24 web/ over SFTP
+        env:
+          SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            set net:timeout 30
+            open -u ${SFTP_USERNAME},${SFTP_PASSWORD} sftp://${SFTP_SERVER}
+            mirror -R --verbose --parallel=4 --exclude-glob .DS_Store out/ web/
+            bye
+          "
