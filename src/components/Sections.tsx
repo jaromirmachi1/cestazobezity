@@ -254,10 +254,10 @@ export function WhyEarly() {
   );
 }
 
-/* ---------- Partner: 5 Kč z objednávky ---------- */
+/* ---------- Partner: 5 Kč z každého produktu ---------- */
 
 export function Partner() {
-  // Whole band links to the e-shop; layout: [VOJTA HUBNE × cesta z obezity] | [5 Kč z každé objednávky]
+  // Whole band links to the e-shop; layout: [VOJTA HUBNE × cesta z obezity] | [5 Kč z každého produktu v objednávce]
   return (
     <section aria-label="Partner spolku Vojta Hubne" className="bg-paper px-3 py-10 md:px-5 md:py-16">
       <SmartLink

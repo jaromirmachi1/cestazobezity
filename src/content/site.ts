@@ -4,7 +4,6 @@
 export const links = {
   home: "/",
   about: "/o-nas",
-  book: "/#kniha",
   forum: "https://forum.cestazobezity.cz/",
   register: "https://forum.cestazobezity.cz/ucp.php?mode=register",
   events: "/akce",
@@ -19,7 +18,7 @@ export const links = {
 export const nav = [
   { label: "Domů", href: links.home },
   { label: "O spolku", href: links.about },
-  { label: "Kniha", href: links.book },
+  { label: "Kniha", href: links.bookDonation },
   { label: "Diskuzní fórum", href: links.forum },
   { label: "Akce a kurzy", href: links.events },
   { label: "Kontakt", href: links.contact },
@@ -149,14 +148,14 @@ export const book = {
 
 export const partner = {
   amount: "5 Kč",
-  headline: "z každé objednávky",
+  headline: "z každého produktu v objednávce",
   text: "na činnost spolku a podporu pacientů.",
   // Running total, e.g. "12 345 Kč". null = line hidden.
   donatedSoFar: null as string | null,
   linkLabel: "Vojta Hubne e-shop",
   brand: "VOJTA HUBNE",
   // Quiet credit in the mobile menu — not a full nav item.
-  menuNote: "5 Kč z každé objednávky → spolek",
+  menuNote: "5 Kč z každého produktu v objednávce → spolek",
 };
 
 export const community = {

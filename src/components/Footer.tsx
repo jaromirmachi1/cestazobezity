@@ -3,7 +3,7 @@ import { Container, EmailText, SmartLink } from "./ui";
 
 const footerNav = [
   { label: "O spolku", href: links.about },
-  { label: "Kniha", href: links.book },
+  { label: "Kniha", href: links.bookDonation },
   { label: "Diskuzní fórum", href: links.forum },
   { label: "Akce a kurzy", href: links.events },
   { label: "Kontakt", href: links.contact },
