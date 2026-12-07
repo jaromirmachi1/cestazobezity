@@ -8,6 +8,7 @@ const footerNav = [
   { label: "Akce a kurzy", href: links.events },
   { label: "Kontakt", href: links.contact },
   { label: "Facebook", href: links.facebookGroup },
+  { label: "Instagram", href: links.instagram },
 ];
 
 export function Footer() {

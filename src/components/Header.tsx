@@ -116,11 +116,12 @@ export function Header() {
         aria-modal="true"
         aria-label="Menu"
         inert={!open}
-        className={`fixed inset-0 z-50 flex flex-col bg-petrol text-white transition-[clip-path] duration-700 ease-out-expo lg:hidden ${
+        className={`fixed inset-0 z-50 flex h-dvh max-h-dvh flex-col overflow-hidden bg-petrol text-white transition-[clip-path] duration-700 ease-out-expo lg:hidden ${
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
       >
-        <div className="flex h-[72px] items-center justify-between px-5">
+        <div className="shrink-0 px-5 pt-[env(safe-area-inset-top)]">
+          <div className="flex h-16 items-center justify-between">
           <Brand onNavigate={() => setOpen(false)} tabbable={open} />
           <button
             type="button"
@@ -133,16 +134,18 @@ export function Header() {
               <path d="M5 5l14 14M19 5 5 19" />
             </svg>
           </button>
+          </div>
         </div>
 
-        <nav aria-label="Hlavní" className="flex flex-col px-5 pt-10">
+        <nav aria-label="Hlavní" className="min-h-0 flex-1 overflow-y-auto px-5">
+          <div className="flex min-h-full flex-col justify-center">
           {nav.map((item, i) => (
             <SmartLink
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
-              className={`display border-b border-white/12 py-3 text-[46px] leading-[1.05] transition-[transform,opacity] duration-700 ease-out-expo ${
+              className={`display shrink-0 border-b border-white/12 py-[0.28em] text-[clamp(1.7rem,4.6dvh,2.75rem)] leading-none transition-[transform,opacity] duration-700 ease-out-expo ${
                 open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               } ${isActive(item.href) ? "text-mint" : "text-white"}`}
               style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
@@ -150,9 +153,10 @@ export function Header() {
               {item.label.toLowerCase()}
             </SmartLink>
           ))}
+          </div>
         </nav>
 
-        <div className="mt-auto flex flex-col gap-4 px-5 pt-10 pb-8">
+        <div className="flex shrink-0 flex-col gap-3 px-5 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <SmartLink
             href={links.vojtaHubne}
             onClick={() => setOpen(false)}
@@ -169,6 +173,33 @@ export function Header() {
             </span>
             <ArrowUpRight className="size-3.5 shrink-0 text-vh-gold/70" />
           </SmartLink>
+
+          <div
+            className={`flex items-center gap-4 text-[13px] transition-[transform,opacity] duration-700 ease-out-expo ${
+              open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: open ? "400ms" : "0ms" }}
+          >
+            <SmartLink
+              href={links.instagram}
+              onClick={() => setOpen(false)}
+              tabIndex={open ? 0 : -1}
+              className="text-white/55 transition-colors duration-300 hover:text-white"
+            >
+              Instagram
+            </SmartLink>
+            <span aria-hidden="true" className="text-white/25">
+              ·
+            </span>
+            <SmartLink
+              href={links.facebookGroup}
+              onClick={() => setOpen(false)}
+              tabIndex={open ? 0 : -1}
+              className="text-white/55 transition-colors duration-300 hover:text-white"
+            >
+              Facebook
+            </SmartLink>
+          </div>
 
           <div className="flex flex-col gap-3">
             <CtaButton href={links.register}>Registrace do fóra</CtaButton>

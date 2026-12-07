@@ -10,6 +10,7 @@ export const links = {
   events: "/akce",
   contact: "/kontakt",
   facebookGroup: "https://www.facebook.com/groups/cestazobezity",
+  instagram: "https://www.instagram.com/cestazobezity",
   vojtaHubne: "https://www.vojtahubne.cz/",
   bookDonation: "https://www.darujme.cz/projekt/1212964",
   active24: "https://www.active24.cz/",
