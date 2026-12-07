@@ -11,8 +11,7 @@ export const links = {
   contact: "/kontakt",
   facebookGroup: "https://www.facebook.com/groups/cestazobezity",
   vojtaHubne: "https://www.vojtahubne.cz/",
-  // TODO(client): replace with the exact Darujme.cz campaign URL for the book.
-  bookDonation: "https://www.darujme.cz/",
+  bookDonation: "https://www.darujme.cz/projekt/1212964",
   active24: "https://www.active24.cz/",
 } as const;
 
