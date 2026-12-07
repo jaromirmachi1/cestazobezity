@@ -14,7 +14,7 @@ export default defineConfig({
   name: "cestazobezity",
   title: "Cesta z obezity",
   basePath: "/studio",
-  projectId: projectId || "unconfigured",
+  projectId: projectId || "z7sx5pkc",
   dataset,
   schema: { types: schemaTypes },
   plugins: [

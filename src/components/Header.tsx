@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import logo from "@/assets/logo.png";
-import { links, nav, org } from "@/content/site";
+import { links, nav, org, partner } from "@/content/site";
 import { getLenis } from "./motion/lenis";
-import { CtaButton, SmartLink } from "./ui";
+import { ArrowUpRight, CtaButton, SmartLink } from "./ui";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -152,11 +152,30 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="mt-auto flex flex-col gap-3 px-5 pt-10 pb-8">
-          <CtaButton href={links.register}>Registrace do fóra</CtaButton>
-          <CtaButton href={org.contact.phoneHref} tone="ghost">
-            Zavolat {org.contact.phone}
-          </CtaButton>
+        <div className="mt-auto flex flex-col gap-4 px-5 pt-10 pb-8">
+          <SmartLink
+            href={links.vojtaHubne}
+            onClick={() => setOpen(false)}
+            tabIndex={open ? 0 : -1}
+            aria-label={`${partner.brand} — ${partner.menuNote}`}
+            className={`flex items-center justify-between gap-3 border-t border-white/12 pt-5 transition-[transform,opacity] duration-700 ease-out-expo ${
+              open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: open ? "360ms" : "0ms" }}
+          >
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="font-vh text-[15px] leading-none tracking-[0.02em] text-vh-gold">{partner.brand}</span>
+              <span className="truncate text-[13px] text-white/50">{partner.menuNote}</span>
+            </span>
+            <ArrowUpRight className="size-3.5 shrink-0 text-vh-gold/70" />
+          </SmartLink>
+
+          <div className="flex flex-col gap-3">
+            <CtaButton href={links.register}>Registrace do fóra</CtaButton>
+            <CtaButton href={org.contact.phoneHref} tone="ghost">
+              Zavolat {org.contact.phone}
+            </CtaButton>
+          </div>
         </div>
       </div>
     </>

@@ -7,10 +7,10 @@ export default function HomePage() {
       <Hero />
       <About />
       <Book />
+      <Partner />
       <Founder />
       <Services />
       <WhyEarly />
-      <Partner />
       <Community />
       <Contact />
     </>

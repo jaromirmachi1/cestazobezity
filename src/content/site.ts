@@ -39,7 +39,7 @@ export const org = {
 
 export const hero = {
   eyebrow: "pacientský spolek · z.s.",
-  community: "450+ lidí na stejné cestě",
+  community: "13k+ lidí na stejné cestě",
   titleLine1: "cesta z obezity",
   titleLine2Lead: "začíná",
   titleLine2Accent: "společně.",
@@ -152,6 +152,9 @@ export const partner = {
   // Running total, e.g. "12 345 Kč". null = line hidden.
   donatedSoFar: null as string | null,
   linkLabel: "Vojta Hubne e-shop",
+  brand: "VOJTA HUBNE",
+  // Quiet credit in the mobile menu — not a full nav item.
+  menuNote: "5 Kč z každé objednávky → spolek",
 };
 
 export const community = {
