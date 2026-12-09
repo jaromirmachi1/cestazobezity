@@ -214,12 +214,7 @@ export function Header() {
             </SmartLink>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <CtaButton href={links.register}>Registrace do fóra</CtaButton>
-            <CtaButton href={org.contact.phoneHref} tone="ghost">
-              Zavolat {org.contact.phone}
-            </CtaButton>
-          </div>
+          <CtaButton href={links.register}>Registrace do fóra</CtaButton>
         </div>
       </div>
     </>
