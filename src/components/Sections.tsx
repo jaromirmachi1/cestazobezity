@@ -33,7 +33,7 @@ export function About() {
 
 export function Book() {
   return (
-    <section id="kniha" aria-labelledby="book-title" className="scroll-mt-28 bg-paper px-3 pb-16 md:px-5 md:pb-28">
+    <section id="kniha" aria-labelledby="book-title" className="scroll-mt-28 bg-paper px-3 pb-3 md:px-5 md:pb-4">
       <div className="grid gap-3 rounded-[2rem] border border-line bg-white p-2.5 md:rounded-[2.5rem] md:p-4 lg:grid-cols-2 lg:gap-4">
         {/* real book photo */}
         <div data-clip-reveal className="group/book relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-paper md:rounded-[2rem] lg:aspect-auto lg:min-h-[640px]">
@@ -258,14 +258,13 @@ export function WhyEarly() {
 
 export function Penwise() {
   return (
-    <section aria-labelledby="penwise-title" className="scroll-mt-28 bg-paper px-3 pb-2 md:px-5">
+    <section aria-labelledby="penwise-title" className="scroll-mt-28 bg-paper px-3 pb-3 md:px-5 md:pb-4">
       <div className="flex flex-col gap-6 rounded-[1.75rem] border border-line bg-white px-6 py-8 md:flex-row md:items-end md:justify-between md:gap-10 md:rounded-[2rem] md:px-12 md:py-10">
         <div className="flex max-w-[40rem] flex-col gap-3">
           <h2 id="penwise-title" className="font-vh text-[clamp(2.4rem,4vw,3.2rem)] leading-[0.85] tracking-[0.01em] text-petrol">
             {penwise.title}
           </h2>
           <p className="text-[17px] leading-[1.55] text-muted">{penwise.text}</p>
-          <p className="text-sm text-muted">{penwise.note}</p>
         </div>
         <div data-magnetic className="w-full shrink-0 md:w-auto">
           <CtaButton href={links.penwise} external>
@@ -282,7 +281,7 @@ export function Penwise() {
 export function Partner() {
   // Whole band links to the e-shop; layout: [VOJTA HUBNE × cesta z obezity] | [5 Kč z každého produktu v objednávce]
   return (
-    <section aria-label="Partner spolku Vojta Hubne" className="bg-paper px-3 py-10 md:px-5 md:py-16">
+    <section aria-label="Partner spolku Vojta Hubne" className="bg-paper px-3 pb-3 md:px-5 md:pb-4">
       <SmartLink
         href={links.vojtaHubne}
         aria-label={`${partner.amount} ${partner.headline} na ${partner.linkLabel} jde ${partner.text}`}

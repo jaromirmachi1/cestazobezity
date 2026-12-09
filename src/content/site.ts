@@ -150,7 +150,6 @@ export const book = {
 export const penwise = {
   title: "PENWISE",
   text: "Soukromý deník léčby GLP-1. Zaznamená každou injekci, hmotnost i to, jak tělo reaguje, a všechno zůstane ve vašem telefonu. Žádný účet, žádný server.",
-  note: "Základní deník zdarma. Mounjaro, Ozempic, Wegovy, Zepbound a další.",
   cta: "Stáhnout Penwise",
 };
 
