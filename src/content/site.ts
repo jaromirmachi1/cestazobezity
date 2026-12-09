@@ -11,6 +11,7 @@ export const links = {
   facebookGroup: "https://www.facebook.com/groups/cestazobezity",
   instagram: "https://www.instagram.com/cestazobezity",
   vojtaHubne: "https://www.vojtahubne.cz/",
+  penwise: "https://penwiseapp.com/r/vojtahubne",
   bookDonation: "https://www.darujme.cz/projekt/1212964",
   active24: "https://www.active24.cz/",
 } as const;

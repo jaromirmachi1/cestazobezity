@@ -158,11 +158,24 @@ export function Header() {
 
         <div className="flex shrink-0 flex-col gap-3 px-5 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <SmartLink
+            href={links.penwise}
+            onClick={() => setOpen(false)}
+            tabIndex={open ? 0 : -1}
+            className={`flex items-center justify-between gap-3 border-t border-white/12 pt-4 transition-[transform,opacity] duration-700 ease-out-expo ${
+              open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            }`}
+            style={{ transitionDelay: open ? "320ms" : "0ms" }}
+          >
+            <span className="font-vh text-[15px] leading-none tracking-[0.02em]">PENWISE</span>
+            <ArrowUpRight className="size-3.5 shrink-0 text-white/55" />
+          </SmartLink>
+
+          <SmartLink
             href={links.vojtaHubne}
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
             aria-label={`${partner.brand} — ${partner.menuNote}`}
-            className={`flex items-center justify-between gap-3 border-t border-white/12 pt-5 transition-[transform,opacity] duration-700 ease-out-expo ${
+            className={`flex items-center justify-between gap-3 border-t border-white/12 pt-3 transition-[transform,opacity] duration-700 ease-out-expo ${
               open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
             }`}
             style={{ transitionDelay: open ? "360ms" : "0ms" }}
