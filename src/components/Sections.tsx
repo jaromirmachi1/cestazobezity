@@ -2,7 +2,7 @@ import Image from "next/image";
 import logo from "@/assets/logo.png";
 import bookPhoto from "@/assets/kniha-cesta-z-obezity.jpg";
 import vojta from "@/assets/vojta-pred-po.jpg";
-import { about, book, community, founder, links, org, partner, services, whyEarly } from "@/content/site";
+import { about, book, community, founder, links, org, partner, penwise, services, whyEarly } from "@/content/site";
 import { ArrowUpRight, CheckIcon, Container, EmailText, CtaButton, HeartIcon, Label, MailIcon, PersonIcon, PhoneIcon, SmartLink } from "./ui";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -248,6 +248,29 @@ export function WhyEarly() {
               ))}
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Penwise: private GLP-1 diary ---------- */
+
+export function Penwise() {
+  return (
+    <section aria-labelledby="penwise-title" className="scroll-mt-28 bg-paper px-3 pb-2 md:px-5">
+      <div className="flex flex-col gap-6 rounded-[1.75rem] border border-line bg-white px-6 py-8 md:flex-row md:items-end md:justify-between md:gap-10 md:rounded-[2rem] md:px-12 md:py-10">
+        <div className="flex max-w-[40rem] flex-col gap-3">
+          <h2 id="penwise-title" className="font-vh text-[clamp(2.4rem,4vw,3.2rem)] leading-[0.85] tracking-[0.01em] text-petrol">
+            {penwise.title}
+          </h2>
+          <p className="text-[17px] leading-[1.55] text-muted">{penwise.text}</p>
+          <p className="text-sm text-muted">{penwise.note}</p>
+        </div>
+        <div data-magnetic className="w-full shrink-0 md:w-auto">
+          <CtaButton href={links.penwise} external>
+            {penwise.cta}
+          </CtaButton>
         </div>
       </div>
     </section>

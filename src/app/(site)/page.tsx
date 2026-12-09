@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { About, Book, Community, Contact, Founder, Partner, Services, WhyEarly } from "@/components/Sections";
+import { About, Book, Community, Contact, Founder, Partner, Penwise, Services, WhyEarly } from "@/components/Sections";
 
 export default function HomePage() {
   return (
@@ -8,6 +8,7 @@ export default function HomePage() {
       <About />
       <Book />
       <Partner />
+      <Penwise />
       <Founder />
       <Services />
       <WhyEarly />
